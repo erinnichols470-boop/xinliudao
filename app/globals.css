@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --sage: #7FA58A;
+  --sage-lt: #B8D4C0;
+  --haze: #7A9CB5;
+  --lavender: #A99DC8;
+  --peach: #D4A090;
+  --mist: #C8D8E4;
+  --text: #3A4A5C;
+  --text2: #7A8A9A;
+  --text3: #A8B8C4;
+  --glass: rgba(255,255,255,0.58);
+  --glass-border: rgba(255,255,255,0.78);
+  --glass-shadow: 0 8px 40px rgba(120,150,200,0.13), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background: #F2EEF8;
+}
+
+/* Static diffuse sunset base */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 8% 18%,  rgba(248,205,175,0.62) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 55% at 92% 8%,  rgba(198,218,240,0.55) 0%, transparent 52%),
+    radial-gradient(ellipse 70% 60% at 78% 90%,  rgba(210,185,235,0.50) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 50% at 30% 82%,  rgba(160,215,190,0.45) 0%, transparent 52%),
+    radial-gradient(ellipse 45% 40% at 55% 45%,  rgba(245,220,195,0.30) 0%, transparent 50%),
+    linear-gradient(155deg, #FAF0EC 0%, #EEF2FA 35%, #F3EEF9 65%, #EDF5F0 100%);
+  pointer-events: none;
+}
+
+/* Animated floating blobs for air feeling */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 38% 32% at 20% 60%,  rgba(238,195,168,0.30) 0%, transparent 60%),
+    radial-gradient(ellipse 42% 36% at 75% 35%,  rgba(185,210,235,0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 50% 80%,  rgba(200,180,230,0.24) 0%, transparent 58%);
+  animation: bgDrift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bgDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(18px, -14px) scale(1.02); }
+  66%  { transform: translate(-12px, 20px) scale(0.98); }
+  100% { transform: translate(10px, -8px) scale(1.01); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(127,165,138,0.3); border-radius: 2px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes blobMorph {
+  0%,100% { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; }
+  33%     { border-radius: 42% 58% 60% 40% / 48% 62% 38% 52%; }
+  66%     { border-radius: 55% 45% 38% 62% / 55% 40% 60% 45%; }
+}
+@keyframes dotPulse { 0%,100%{opacity:.3;transform:scale(.7)} 50%{opacity:1;transform:scale(1)} }
+@keyframes driftBfly {
+  0%,100%{transform:translate(0,0) rotate(-4deg)}
+  25%{transform:translate(22px,-16px) rotate(6deg)}
+  50%{transform:translate(-16px,12px) rotate(-6deg)}
+  75%{transform:translate(12px,20px) rotate(3deg)}
+}
+
+.gc {
+  background: var(--glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  box-shadow: var(--glass-shadow);
+  padding: 28px;
+}
+.fade-up { animation: fadeUp 0.5s cubic-bezier(.22,.68,0,1.15) both; }
+.fade-in { animation: fadeIn 0.4s ease both; }
