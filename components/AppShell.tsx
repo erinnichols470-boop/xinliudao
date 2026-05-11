@@ -11,6 +11,7 @@ const nav = [
   { id: 'training', href: '/training', emoji: '🎮', label: '训练' },
   { id: 'mindful', href: '/mindful', emoji: '🌿', label: '冥想' },
   { id: 'coach', href: '/coach', emoji: '💬', label: '小注' },
+  { id: 'science', href: '/science', emoji: '📖', label: '科普' },
 ]
 
 type Msg = { role: 'user' | 'assistant'; content: string }
@@ -111,10 +112,20 @@ function FloatingChat() {
 
       <button
         onClick={() => setOpen(o => !o)}
-        title="和小注聊聊"
-        style={{ position: 'fixed', bottom: 28, right: 28, width: 54, height: 54, borderRadius: '50%', background: open ? 'rgba(200,215,230,0.7)' : 'linear-gradient(140deg,#7FA58A,#7A9CB5)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: open ? 18 : 22, boxShadow: open ? '0 4px 16px rgba(120,150,200,0.2)' : '0 8px 32px rgba(127,165,138,0.45)', zIndex: 1001, transition: 'all 0.25s', backdropFilter: open ? 'blur(10px)' : 'none', WebkitBackdropFilter: open ? 'blur(10px)' : 'none' }}
+        style={{
+          position: 'fixed', bottom: 28, right: 24,
+          height: 52, padding: open ? '0 20px' : '0 22px 0 16px',
+          borderRadius: 26, border: 'none', cursor: 'pointer',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+          background: open ? 'rgba(200,215,230,0.78)' : 'linear-gradient(140deg,#7FA58A,#7A9CB5)',
+          boxShadow: open ? '0 4px 16px rgba(120,150,200,0.2)' : '0 10px 36px rgba(127,165,138,0.50)',
+          zIndex: 1001, transition: 'all 0.25s',
+          backdropFilter: open ? 'blur(10px)' : 'none',
+          WebkitBackdropFilter: open ? 'blur(10px)' : 'none',
+        }}
       >
-        {open ? '✕' : '✨'}
+        <span style={{ fontSize: open ? 16 : 20 }}>{open ? '✕' : '✨'}</span>
+        {!open && <span style={{ fontSize: 14, fontWeight: 600, color: 'white', letterSpacing: 0.3, whiteSpace: 'nowrap' }}>和小注聊聊</span>}
       </button>
     </>
   )

@@ -46,7 +46,6 @@ const features = [
   { ico: '💬', col: '#A99DC8', title: '小注·AI心理伙伴', desc: '智谱GLM-4驱动，融合情绪识别、个性化记忆与认知图谱感知，随时唤起，提供有温度的数据驱动个性化心理支持。' },
   { ico: '🌿', col: '#7FA58A', title: '正念冥想训练', desc: '基于MBCT/MBSR循证方案，三种冥想模式配合视频跟练，8周训练可使前额叶皮层增厚2-3%（Tang et al. 2015）。' },
   { ico: '📊', col: '#7A9CB5', title: '认知图谱可视化', desc: 'GAT认知图谱实时更新，30天AQI趋势曲线、多维能力雷达图、训练日历热力图，让每一步进步都清晰可见。' },
-  { ico: '🏛', col: '#D4A090', title: '高校合作方案', desc: '联邦学习聚合服务，全校认知健康画像与高危预警系统，隐私保护+精准干预，人均¥20-40/年守护学生心理健康。' },
 ]
 
 const methodology = [
@@ -97,7 +96,7 @@ export default function LandingPage() {
           <span style={{ padding: '2px 10px', borderRadius: 50, background: 'rgba(127,165,138,0.12)', color: 'var(--sage)', fontSize: 11, fontWeight: 500, marginLeft: 2 }}>注意力数字疗法平台</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          {['产品功能', '算法内核', '科学方法', '合作方案'].map(t => (
+          {['产品功能', '算法内核', '科学方法'].map(t => (
             <a key={t} href={`#${t}`} style={{ fontSize: 13, color: 'var(--text2)', textDecoration: 'none', fontWeight: 300 }}>{t}</a>
           ))}
           <div style={{ width: 1, height: 14, background: 'rgba(160,180,200,0.3)' }} />
@@ -295,49 +294,6 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* College Partnership */}
-        <div id="合作方案" style={{ marginBottom: 56 }}>
-          <div className="gc" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, overflow: 'hidden', padding: 0, borderRadius: 32 }}>
-            <div style={{ padding: '44px 44px' }}>
-              <span style={{ display: 'inline-flex', padding: '5px 15px', borderRadius: 50, background: 'rgba(169,157,200,0.12)', color: 'var(--lavender)', fontSize: 12, fontWeight: 500, marginBottom: 18 }}>🏛 高校合作方案</span>
-              <h3 style={{ fontSize: 26, fontWeight: 700, color: 'var(--text)', marginBottom: 14, lineHeight: 1.3 }}>为高校定制的<br />心理健康管理方案</h3>
-              <p style={{ color: 'var(--text2)', fontSize: 14, lineHeight: 1.85, fontWeight: 300, marginBottom: 24 }}>
-                基于联邦学习的隐私保护架构，在不上传任何原始心理数据的前提下，为高校生成全校认知健康画像，智能识别高危学生群体，实现精准心理健康干预。
-              </p>
-              {[
-                { ico: '🔒', t: '隐私优先架构', d: 'DP-SGD差分隐私保护，符合《个人信息保护法》与GDPR' },
-                { ico: '📊', t: '全局认知画像', d: '全校AQI分布图谱，高危学生认知预警自动推送' },
-                { ico: '💰', t: '低成本接入', d: '人均¥20-40/年，API对接，3天完成部署上线' },
-              ].map(item => (
-                <div key={item.t} style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
-                  <span style={{ fontSize: 18, flexShrink: 0, marginTop: 1 }}>{item.ico}</span>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{item.t}</div>
-                    <div style={{ fontSize: 12, color: 'var(--text2)', fontWeight: 300 }}>{item.d}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ background: 'linear-gradient(140deg,rgba(127,165,138,0.10),rgba(122,156,181,0.08))', padding: '44px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderLeft: '1px solid rgba(255,255,255,0.72)' }}>
-              <div style={{ fontSize: 12, color: 'var(--text3)', fontWeight: 300, marginBottom: 20, letterSpacing: '0.04em' }}>循证数据支撑</div>
-              {[
-                { n: '8周', d: '正念训练使前额叶皮层增厚2-3%', c: '#7FA58A', ref: 'Tang et al., PNAS 2015' },
-                { n: '85%', d: 'AQMA 2.0评估准确率（vs 传统65%）', c: '#7A9CB5', ref: '基于多头注意力融合' },
-                { n: '40%', d: '贝叶斯CAT节省测试题量', c: '#A99DC8', ref: 'Lord, 1980' },
-                { n: '15-28', d: '8周训练后AQI平均提升点数', c: '#D4A090', ref: 'TCN预测区间' },
-              ].map(s => (
-                <div key={s.n} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14, padding: '13px 18px', background: 'rgba(255,255,255,0.55)', borderRadius: 18, backdropFilter: 'blur(12px)' }}>
-                  <div style={{ fontSize: 24, fontWeight: 700, color: s.c, minWidth: 52, lineHeight: 1 }}>{s.n}</div>
-                  <div>
-                    <div style={{ fontSize: 13, color: 'var(--text)', fontWeight: 500, lineHeight: 1.4 }}>{s.d}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text3)', fontWeight: 300, marginTop: 2 }}>{s.ref}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* CTA */}
         <div style={{ background: 'rgba(255,255,255,0.50)', backdropFilter: 'blur(28px)', WebkitBackdropFilter: 'blur(28px)', border: '1px solid rgba(255,255,255,0.85)', borderRadius: 36, padding: '56px 48px', textAlign: 'center', boxShadow: '0 12px 48px rgba(120,150,200,0.14)' }}>
           <div style={{ fontSize: 12, color: 'var(--sage)', fontWeight: 500, marginBottom: 14, letterSpacing: '0.06em', textTransform: 'uppercase' }}>开始你的认知重塑之旅</div>
@@ -355,7 +311,7 @@ export default function LandingPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{ width: 28, height: 28, background: 'linear-gradient(140deg,#7FA58A,#7A9CB5)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>🌊</div>
             <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--text)' }}>心流岛</span>
-            <span style={{ fontSize: 12, color: 'var(--text3)', fontWeight: 300 }}>注意力数字疗法平台 · FlowIsland © 2026</span>
+            <span style={{ fontSize: 12, color: 'var(--text3)', fontWeight: 300 }}>认知健康平台 · 心安团队 © 2026</span>
           </div>
           <div style={{ fontSize: 12, color: 'var(--text3)', fontWeight: 300, textAlign: 'right' }}>
             所有测评仅供参考，不构成临床诊断。<br />如有心理健康问题请寻求专业帮助。
